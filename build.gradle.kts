@@ -1,3 +1,9 @@
+val ktorVersion: String by project
+val kotlinVersion: String by project
+val logbackVersion: String by project
+val koinVersion: String by project
+val kmongoVersion: String by project
+
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.ktor)
@@ -22,4 +28,12 @@ dependencies {
     implementation(libs.logback.classic)
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test.junit)
+
+    // KMongo
+    implementation("org.litote.kmongo:kmongo:${kmongoVersion}")
+    implementation("org.litote.kmongo:kmongo-coroutine:${kmongoVersion}")
+// Koin core features
+    implementation("io.insert-koin:koin-core:${koinVersion}")
+    implementation("io.insert-koin:koin-ktor:${koinVersion}")
+    implementation("io.insert-koin:koin-logger-slf4j:${koinVersion}")
 }
