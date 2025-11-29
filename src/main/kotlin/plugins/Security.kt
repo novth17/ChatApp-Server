@@ -1,24 +1,25 @@
 package com.personalproject.plugins
 
+import com.personalproject.session.ChatSession
 import io.ktor.server.application.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.sessions.*
+import io.ktor.util.generateNonce
 import kotlinx.serialization.Serializable
 
 fun Application.configureSecurity() {
     install(Sessions) {
-        cookie<MySession>("MY_SESSION") {
-            cookie.extensions["SameSite"] = "lax"
-        }
+        cookie<ChatSession>("SESSION")
     }
-    routing {
-        get("/session/increment") {
-            val session = call.sessions.get<MySession>() ?: MySession()
-            call.sessions.set(session.copy(count = session.count + 1))
-            call.respondText("Counter is ${session.count}. Refresh to increment.")
+    // Setup  →  Plugins  →  Call  →  (response)
+    //assign a session, intercept the plugin execution to do this for us
+    //run once for every incoming request
+    intercept(ApplicationCallPipeline.Plugins) {
+        if (call.sessions.get<ChatSession>() == null) {
+            val username = call.parameters["username"] ?: "Guest"
+            call.sessions.set(ChatSession(username, generateNonce()))
         }
     }
 }
-@Serializable
-data class MySession(val count: Int = 0)
+
