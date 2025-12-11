@@ -1,17 +1,22 @@
 # Chatapp-Server
 
-This project was created using the [Ktor Project Generator](https://start.ktor.io).
-Using observer pattern
+A lightweight chat backend built with Ktor, demonstrating modern backend architecture, async processing, and clean code practices.
+Designed to showcase strong understanding of Kotlin backend fundamentals, non-blocking I/O, and scalable system design.
 
-Here are some useful links to get you started:
-
-- [Ktor Documentation](https://ktor.io/docs/home.html)
-- [Ktor GitHub page](https://github.com/ktorio/ktor)
-- The [Ktor Slack chat](https://app.slack.com/client/T09229ZC6/C0A974TJ9). You'll need to [request an invite](https://surveys.jetbrains.com/s3/kotlin-slack-sign-up) to join.
+This project was inspired by our collaboration project in Hive Helsinki - [ft_irc](https://github.com/novth17/hive_ft_irc/tree/main?tab=readme-ov-file).
 
 ## Features
+### 💬 Real-Time WebSocket Chat
+- Users join a specific chatroom with their chosen username
+- Each connection is tracked as an independent WebSocket session
+- Fully non-blocking, coroutine-driven message handling
+- Central broadcast layer sends messages to all active clients in a room
 
-Here's a list of features included in this project:
+### 🗄️ Persistent Storage (MongoDB)
+- Stores users, chat messages, and active sessions
+- Lightweight data access layer
+
+## Plugins
 
 | Name                                                                   | Description                                                                        |
 | ------------------------------------------------------------------------|------------------------------------------------------------------------------------ |
@@ -28,13 +33,8 @@ To build or run the project, use one of the following tasks:
 
 | Task                                    | Description                                                          |
 | -----------------------------------------|---------------------------------------------------------------------- |
-| `./gradlew test`                        | Run the tests                                                        |
 | `./gradlew build`                       | Build everything                                                     |
-| `./gradlew buildFatJar`                 | Build an executable JAR of the server with all dependencies included |
-| `./gradlew buildImage`                  | Build the docker image to use with the fat JAR                       |
-| `./gradlew publishImageToLocalRegistry` | Publish the docker image locally                                     |
 | `./gradlew run`                         | Run the server                                                       |
-| `./gradlew runDocker`                   | Run using the local docker image                                     |
 
 If the server starts successfully, you'll see the following output:
 
@@ -42,4 +42,20 @@ If the server starts successfully, you'll see the following output:
 2024-12-04 14:32:45.584 [main] INFO  Application - Application started in 0.303 seconds.
 2024-12-04 14:32:45.682 [main] INFO  Application - Responding at http://0.0.0.0:8080
 ```
+## How to test
+### Open a WebSocket Testing Tool
+https://www.piesocket.com/websocket-tester
 
+### Connect to the Chatroom WebSocket as Guest && Message
+ws://localhost:8080/chat-socket
+<img width="843" height="491" alt="image" src="https://github.com/user-attachments/assets/7abd87b3-e1ab-4254-be55-145d46778d7a" />
+
+### Connect to the Chatroom WebSocket as a specific user
+ws://localhost:8080/chat-socket?username=lily
+<img width="851" height="488" alt="image" src="https://github.com/user-attachments/assets/ce958c43-c705-41e3-afff-71f17647cd41" />
+
+## Future expansion
+- JWT authentication for WebSocket connections and REST endpoints
+- Private messaging (direct 1-to-1 chats between users)
+- Chatroom creation & management (public, private, invite-only rooms)
+- Observability using Ktor Call Logging + Micrometer metrics
